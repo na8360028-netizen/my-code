@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holy Quran Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .quiz-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 400px;
+            text-align: center;
+        }
+        .question {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .options button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+        .options button:hover {
+            background-color: #0056b3;
+        }
+        #next-btn, #start-btn {
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        #next-btn:hover, #start-btn:hover {
+            background-color: #218838;
+        }
+        #result {
+            font-size: 20px;
+            margin-top: 20px;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h1>Holy Quran Quiz</h1>
+        <button id="start-btn">Start Quiz</button>
+        <div id="quiz" class="hidden">
+            <div class="question" id="question"></div>
+            <div class="options" id="options"></div>
+            <button id="next-btn" class="hidden">Next</button>
+        </div>
+        <div id="result" class="hidden"></div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "How many Surahs are there in the Holy Quran?",
+                options: ["114", "120", "100", "110"],
+                correct: "114"
+            },
+            {
+                question: "Which Surah is known as the 'Heart of the Quran'?",
+                options: ["Al-Fatiha", "Al-Baqarah", "Yaseen", "Al-Ikhlas"],
+                correct: "Yaseen"
+            },
+            {
+                question: "In which city was the Holy Quran first revealed?",
+                options: ["Makkah", "Madinah", "Jerusalem", "Taif"],
+                correct: "Makkah"
+            },
+            {
+                question: "Which Surah is recited in every Rak'ah of Salah?",
+                options: ["Al-Fatiha", "Al-Baqarah", "Al-Ikhlas", "An-Nas"],
+                correct: "Al-Fatiha"
+            },
+            {
+                question: "How many verses (Ayahs) are there in the Holy Quran?",
+                options: ["6236", "6000", "6500", "6300"],
+                correct: "6236"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        const startBtn = document.getElementById("start-btn");
+        const quizContainer = document.getElementById("quiz");
+        const questionEl = document.getElementById("question");
+        const optionsEl = document.getElementById("options");
+        const nextBtn = document.getElementById("next-btn");
+        const resultEl = document.getElementById("result");
+
+        startBtn.addEventListener("click", startQuiz);
+        nextBtn.addEventListener("click", nextQuestion);
+
+        function startQuiz() {
+            startBtn.classList.add("hidden");
+            quizContainer.classList.remove("hidden");
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = quizData[currentQuestion];
+            questionEl.textContent = q.question;
+            optionsEl.innerHTML = "";
+            q.options.forEach(option => {
+                const button = document.createElement("button");
+                button.textContent = option;
+                button.addEventListener("click", () => checkAnswer(option, q.correct));
+                optionsEl.appendChild(button);
+            });
+            nextBtn.classList.add("hidden");
+        }
+
+        function checkAnswer(selected, correct) {
+            if (selected === correct) score++;
+            Array.from(optionsEl.children).forEach(button => {
+                button.disabled = true;
+                if (button.textContent === correct) {
+                    button.style.backgroundColor = "#28a745";
+                } else if (button.textContent === selected) {
+                    button.style.backgroundColor = "#dc3545";
+                }
+            });
+            nextBtn.classList.remove("hidden");
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            quizContainer.classList.add("hidden");
+            resultEl.classList.remove("hidden");
+            resultEl.textContent = `Your score: ${score} out of ${quizData.length}`;
+        }
+    </script>
+</body>
+</html>
